@@ -210,6 +210,19 @@ input.err{border-color:var(--late)}
 .ksec h2{font-size:17px;font-weight:700;color:var(--accent);margin:0 2px 10px}
 .rcard{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:rgba(var(--shade),.38);border:1px solid rgba(var(--acc),.2);margin-bottom:10px}
 .rcover{width:44px;height:62px;border-radius:6px 9px 9px 6px;flex:none;font-weight:800;font-size:20px;color:var(--accent2);box-shadow:inset -3px 0 5px rgba(0,0,0,.3)}
+.rcover.rcimg{padding:0;border:0;background:none;overflow:hidden}
+.rcover.rcimg img{width:100%;height:100%;object-fit:cover;display:block}
+
+.peek{display:flex;flex-direction:column;gap:12px}
+.pcard{border-radius:18px;padding:16px;background:rgba(var(--shade),.5);border:1px solid rgba(var(--acc),.22);max-height:56vh;overflow:auto}
+.pcard small{display:block;margin-top:12px;opacity:.75;font-size:12.5px}
+.ptext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.55}
+.pline{margin:0 0 8px;font-size:14px;opacity:.85}
+.peekbar{display:flex;justify-content:flex-end}
+.peekbar .btn{min-width:150px}
+.nbox{display:flex;flex-direction:column;gap:8px}
+.ntxt{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:14px;background:rgba(var(--shade),.45);border:1px solid rgba(var(--acc),.2);padding:12px;font-size:15px;line-height:1.5}
+.nrow{display:flex;justify-content:flex-end}
 .rmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .rtitle{font-weight:700;overflow-wrap:anywhere}
 .rauthor{font-size:13px;color:#cdb8c6}
@@ -613,6 +626,52 @@ button.today{display:block;width:100%;color:inherit}
 .mbprev{display:grid;grid-template-columns:1fr 1fr;gap:3px;height:110px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.05)}
 .mbprev i{display:block;min-height:0}
 .mbcol{column-count:2;column-gap:10px;margin-top:14px}
+
+.pnov{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(90% 70% at 50% 45%,rgba(30,12,36,.55),rgba(8,3,12,.82));backdrop-filter:blur(3px);animation:pnfade .25s ease both}
+.pnov.out{animation:pnfadeo .25s ease both}
+@keyframes pnfade{from{opacity:0}to{opacity:1}}
+@keyframes pnfadeo{to{opacity:0}}
+.pnote{position:relative;width:min(100%,340px);max-height:82vh;overflow:auto;padding:34px 22px 20px;border-radius:8px 8px 16px 16px;text-align:center;box-shadow:0 26px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06) inset;transform-origin:50% 100%;animation:pnpop .6s cubic-bezier(.2,1.2,.4,1) both;-webkit-overflow-scrolling:touch}
+.pnov.out .pnote{animation:pnback .26s ease-in both}
+@keyframes pnpop{0%{opacity:0;transform:translateY(190px) scale(.12) rotate(-18deg)}55%{opacity:1;transform:translateY(-10px) scale(1.05) rotate(3deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(var(--r,-1.2deg))}}
+@keyframes pnback{to{opacity:0;transform:translateY(200px) scale(.1) rotate(16deg)}}
+.pnkick{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+.pntitle{margin:0 0 10px;font:italic 700 28px/1.15 'Cormorant Garamond',Georgia,serif;overflow-wrap:anywhere}
+.pntext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16.5px;line-height:1.55;text-align:left}
+.pnsmall{display:block;margin-top:12px;font-size:12.5px;opacity:.7}
+.pnacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.pnb{height:40px;padding:0 16px;border-radius:99px;font-weight:700;font-size:14px;color:inherit;background:color-mix(in srgb,currentColor 12%,transparent);border:1px solid color-mix(in srgb,currentColor 38%,transparent)}
+.pnb.pri{background:var(--pnfg,#f6e7b8);color:var(--pnbg,#2a1522);border-color:transparent}
+.pnsp{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;opacity:0;pointer-events:none;animation:pntw 2.6s ease-in-out infinite}
+@keyframes pntw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.85;transform:scale(1.2)}}
+.pn-jar{font-family:'Caveat',cursive;--pnbg:#f4ecda}
+.pn-jar .pnkick{font-family:var(--font)}
+.pn-jar .pntext{font-family:'Caveat',cursive;font-size:30px;line-height:1.12;font-weight:700;text-align:center}
+.pn-jar .pnsmall{font-family:var(--font)}
+.pn-jar::before{content:'';position:absolute;top:-11px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgba(255,255,255,.5);transform:rotate(-3deg);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.pn-jar .pnsp{background:#fff7c2;box-shadow:0 0 6px #fff}
+.pn-star,.pn-planet,.pn-globe{color:#f6e7b8;--pnbg:#1c1030;border:1px solid hsl(var(--h,300) 60% 70% / .45)}
+.pn-star{background:radial-gradient(120% 70% at 50% 0%,hsl(var(--h,330) 55% 32%),#1a1030 72%);box-shadow:0 26px 60px rgba(0,0,0,.65),0 0 46px hsl(var(--h,330) 80% 60% / .35)}
+.pn-planet{background:radial-gradient(120% 70% at 50% 0%,hsl(var(--h,330) 50% 28%),#150f2a 72%);box-shadow:0 26px 60px rgba(0,0,0,.65),0 0 46px hsl(var(--h,330) 80% 60% / .3)}
+.pn-globe{--h:240;background:radial-gradient(120% 70% at 50% 0%,#3a3a7a,#14122e 74%);box-shadow:0 26px 60px rgba(0,0,0,.65),0 0 40px rgba(150,160,255,.28)}
+.pnart{display:flex;justify-content:center;align-items:center;height:78px;margin:-4px 0 6px;position:relative}
+.pnstar{width:68px;height:68px;fill:hsl(var(--h,330) 90% 78%);filter:drop-shadow(0 0 12px hsl(var(--h,330) 95% 65%));animation:pnstw 2.4s ease-in-out infinite}
+@keyframes pnstw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(6deg)}}
+.pnplanet{display:block;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 32% 28%,hsl(var(--h,330) 85% 82%),hsl(var(--h,330) 60% 48%) 55%,hsl(var(--h,330) 55% 20%));box-shadow:0 0 22px hsl(var(--h,330) 80% 60% / .55);animation:pnstw 4s ease-in-out infinite}
+.pnring{position:absolute;left:50%;top:50%;width:112px;height:26px;margin:-13px 0 0 -56px;border-radius:50%;border:3px solid hsl(var(--h,330) 70% 75% / .75);transform:rotate(-16deg);pointer-events:none}
+.pnglobe{display:flex;justify-content:center;margin:-8px 0 4px}
+.pnglobe svg{width:112px;height:auto;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.pnglobe .snowf circle{animation:gfall 1.6s linear infinite;animation-delay:var(--d)}
+.pn-star .pntext,.pn-planet .pntext,.pn-globe .pntext{text-align:center}
+.pnread{margin-top:14px;justify-content:center}
+@media (prefers-reduced-motion:reduce){.pnote,.pnov.out .pnote,.pnsp,.pnstar,.pnplanet{animation:none!important}}
+.mbwrap{margin-top:12px;border-radius:18px;padding:14px 12px 22px;border:1px solid rgba(var(--acc),.2);background:rgba(var(--shade),.3);overflow:hidden}
+.mbwrap .mbcol{margin-top:0;column-gap:0}
+.mbwrap .mbitem{position:relative;width:104%;margin-left:-2%}
+.bgpal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.bgsw{height:46px;border-radius:12px;border:2px solid rgba(255,255,255,.18);font-size:12px;font-weight:700;color:var(--text)}
+.bgsw.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--acc),.4)}
+.bgsw.none{background:rgba(var(--shade),.5)}
 .mbitem{display:block;width:100%;break-inside:avoid;margin:0 0 12px;padding:0;background:none}
 .mbitem.img{background:#f6efe0;padding:5px 5px 14px;border-radius:3px;box-shadow:0 5px 12px rgba(0,0,0,.4)}
 .mbimg{display:block;width:100%;height:auto;border-radius:2px}
@@ -901,7 +960,7 @@ function normalize(r){
   const sh = o.shelf && typeof o.shelf === 'object' ? o.shelf : {};
   return {v:1, updated:Number(o.updated)||0,
     shelf:{rows:Array.isArray(sh.rows) ? sh.rows.map(x => Array.isArray(x) ? x : []) : undefined, pos:sh.pos && typeof sh.pos === 'object' ? sh.pos : {}, n:Number(sh.n) || 3, decos:Array.isArray(sh.decos) ? sh.decos : [], seeded:!!sh.seeded},
-    board:{notes:o.board && Array.isArray(o.board.notes) ? o.board.notes : []},
+    board:{notes:o.board && Array.isArray(o.board.notes) ? o.board.notes : [], bg:o.board && typeof o.board.bg === 'string' ? o.board.bg : ''},
     memo:(function(){ const m = o.memo && typeof o.memo === 'object' ? o.memo : null; if (!m) return defaultMemo(); return {topics:Array.isArray(m.topics) ? m.topics.filter(t => t && t.id && t.name) : [], items:Array.isArray(m.items) ? m.items.filter(n => n && n.id) : [], qt:!!m.qt}; })(),
     heal:(function(){ const h = o.heal && typeof o.heal === 'object' ? o.heal : {}; const m = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}; return {start:/^\d{4}-\d{2}-\d{2}$/.test(h.start || '') ? h.start : '', d:m(h.d), r:m(h.r), n:m(h.n)}; })(),
     mood:(function(){ const m = o.mood && typeof o.mood === 'object' ? o.mood : {}; const src = m.days && typeof m.days === 'object' ? m.days : {}; const days = {}; Object.keys(src).forEach(d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return; const v = src[d] || {}; const e = {}; ['m', 'e', 'p', 's'].forEach(k => { const n = Math.round(Number(v[k])); if (n >= 1 && n <= 5) e[k] = n; }); if (typeof v.t === 'string' && v.t) e.t = v.t; if (Object.keys(e).length) days[d] = e; }); return {days:days}; })(),
@@ -911,7 +970,7 @@ function normalize(r){
     writing:{items:o.writing && Array.isArray(o.writing.items) ? o.writing.items.filter(i => i && i.id && i.title).map(wkEnsure) : [], ideas:o.writing && Array.isArray(o.writing.ideas) ? o.writing.ideas.filter(i => i && i.id && i.text) : []},
     lock:(function(){ const l = o.lock && typeof o.lock === 'object' ? o.lock : {}; return (l.on && typeof l.h === 'string' && l.h && typeof l.s === 'string' && typeof l.r === 'string' && l.r) ? {on:true, h:l.h, s:l.s, r:l.r, min:[1, 5, 15].indexOf(Number(l.min)) >= 0 ? Number(l.min) : 5} : {on:false, h:'', s:'', r:'', min:5}; })(),
     dates:{items:o.dates && Array.isArray(o.dates.items) ? o.dates.items.filter(i => i && i.id && i.title && /^\d{4}-\d{2}-\d{2}$/.test(i.date || '')).map(i => ({id:i.id, title:String(i.title), kind:['Születésnap', 'Évforduló', 'Emlék', 'Fontos nap', 'Egyéb'].indexOf(i.kind) >= 0 ? i.kind : 'Egyéb', yearly:i.yearly !== false, date:i.date, note:String(i.note || '')})) : []},
-    mb:{boards:o.mb && Array.isArray(o.mb.boards) ? o.mb.boards.filter(b => b && b.id && b.title).map(b => ({id:b.id, title:String(b.title), note:String(b.note || ''), created:Number(b.created) || 0, items:(Array.isArray(b.items) ? b.items : []).filter(x => x && x.id && ['img', 'color', 'text'].indexOf(x.type) >= 0 && typeof x.v === 'string').map(x => ({id:x.id, type:x.type, v:x.v, created:Number(x.created) || 0}))})) : []},
+    mb:{boards:o.mb && Array.isArray(o.mb.boards) ? o.mb.boards.filter(b => b && b.id && b.title).map(b => ({id:b.id, title:String(b.title), note:String(b.note || ''), bg:typeof b.bg === 'string' ? b.bg : '', seed:Number(b.seed) || 0, created:Number(b.created) || 0, items:(Array.isArray(b.items) ? b.items : []).filter(x => x && x.id && ['img', 'color', 'text'].indexOf(x.type) >= 0 && typeof x.v === 'string').map(x => ({id:x.id, type:x.type, v:x.v, created:Number(x.created) || 0}))})) : []},
     letters:{items:o.letters && Array.isArray(o.letters.items) ? o.letters.items.filter(x => x && x.id && typeof x.text === 'string').map(x => ({id:x.id, to:String(x.to || ''), text:x.text, created:Number(x.created) || 0, burned:!!x.burned, burnedAt:Number(x.burnedAt) || 0})) : []},
     xmas:{open:(function(){ const r = {}, s0 = o.xmas && o.xmas.open && typeof o.xmas.open === 'object' ? o.xmas.open : {}; Object.keys(s0).forEach(y => { if (s0[y] && typeof s0[y] === 'object'){ r[y] = {}; Object.keys(s0[y]).forEach(n => { if (s0[y][n] && Number(n) >= 1 && Number(n) <= 24) r[y][n] = true; }); } }); return r; })()},
     ny:{lists:o.ny && Array.isArray(o.ny.lists) ? o.ny.lists.filter(l => l && l.id && /^\d{4}$/.test(l.year || '')).map(l => ({id:l.id, year:l.year, created:Number(l.created) || 0, items:(Array.isArray(l.items) ? l.items : []).filter(i => i && i.id && typeof i.text === 'string').map(i => ({id:i.id, text:i.text, done:!!i.done}))})) : []},
@@ -1062,7 +1121,7 @@ function head(title, sub){
     el('button', {class:'iconbtn', 'aria-label':'Beállítások és mentés', onclick:openSettings}, icon('sliders')));
 }
 function evRow(e, showDate){
-  return el('button', {class:'row', onclick:() => sheetEvent(e.id)},
+  return el('button', {class:'row', onclick:() => e.note ? peekRecord(e.title, [longDate(e.date) + (e.time ? ' · ' + e.time : '')], e.note, () => sheetEvent(e.id)) : sheetEvent(e.id)},
     el('span', {class:'dot ev'}),
     el('span', {class:'row-main'},
       el('span', {class:'row-title', text:e.title}),
@@ -1075,7 +1134,7 @@ function dlRow(d){
   return el('div', {class:'row ' + cls},
     el('button', {class:'check', role:'checkbox', 'aria-checked':String(!!d.done), 'aria-label':'Kész: ' + d.title, onclick:() => toggleDl(d.id)},
       el('span', {class:'box'}, icon('check'))),
-    el('button', {class:'row-main', onclick:() => sheetDl(d.id)},
+    el('button', {class:'row-main', onclick:() => d.note ? peekRecord(d.title, ['Határidő: ' + longDate(d.date)], d.note, () => sheetDl(d.id)) : sheetDl(d.id)},
       el('span', {class:'row-title', text:d.title}),
       el('span', {class:'row-sub', text:[shortDate(d.date), d.note].filter(Boolean).join(' · ')})),
     d.done ? el('span', {class:'pill done', text:'kész'}) : el('span', {class:'pill ' + cls, text:rel(n)}));
@@ -1371,7 +1430,8 @@ function itemEl(ref, cap){
 function readingCard(b){
   const pct = b.pages > 0 ? Math.min(100, Math.round((b.page || 0) / b.pages * 100)) : null;
   return el('div', {class:'rcard'},
-    el('button', {class:'rcover', style:'background:' + spineColor(b), 'aria-label':b.title + ' szerkesztése', onclick:() => sheetBook(b.id), text:bt(b).trim().charAt(0).toUpperCase()}),
+    b.cover ? el('button', {class:'rcover rcimg', 'aria-label':b.title + ' szerkesztése', onclick:() => sheetBook(b.id)}, el('img', {src:b.cover, alt:''}))
+            : el('button', {class:'rcover', style:'background:' + spineColor(b), 'aria-label':b.title + ' szerkesztése', onclick:() => sheetBook(b.id), text:bt(b).trim().charAt(0).toUpperCase()}),
     el('div', {class:'rmain'},
       el('span', {class:'rtitle', text:b.title}),
       b.author ? el('span', {class:'rauthor', text:b.author}) : null,
@@ -1628,6 +1688,7 @@ function viewTabla(){
   w.append(el('div', {class:'ktools'},
     el('button', {class:'kbtn' + (boardEdit ? ' on' : ''), 'aria-pressed':String(boardEdit), onclick:() => { boardEdit = !boardEdit; render(); }, text:boardEdit ? 'Kész' : 'Mozgatás'}),
     el('button', {class:'kbtn', onclick:() => sheetNote(null), text:'+ Cetli'}),
+    el('button', {class:'kbtn', type:'button', text:'Háttérszín', onclick:() => bgPicker('A tábla háttere', S.board.bg, c => { S.board.bg = c; })}),
     (boardEdit && notes.length > 1) ? shuf : null));
   if (boardEdit) w.append(el('p', {class:'hint', text:'Húzd a cetliket oda, ahová szeretnéd. Egy érintéssel szerkesztheted vagy törölheted őket.'}));
   if (notes.length){
@@ -1636,7 +1697,7 @@ function viewTabla(){
   }
   const W = boardW();
   const est = notes.reduce((m, n) => Math.max(m, n.y + n.h), 0) + 28;
-  const canvas = el('div', {class:'canvas', style:'height:' + Math.max(BOARD_MIN, est) + 'px'},
+  const canvas = el('div', {class:'canvas', style:'height:' + Math.max(BOARD_MIN, est) + 'px' + (S.board.bg ? ';background:' + S.board.bg : '')},
     notes.slice().sort((a, b) => (a.z || 0) - (b.z || 0)).map(n => noteEl(n, W)),
     notes.length ? null : el('p', {class:'emptyboard', text:'Írd fel az első szándékodat. Nyomd meg a + gombot.'}));
   if (boardEdit) bindBoardDrag(canvas);
@@ -1834,6 +1895,37 @@ const PAL_OPTS = PAL.map(p => ({k:p.k, label:p.n, css:'background:' + p.bg + ';c
 let memoFilter = 'all';
 const topicOf = n => S.memo.topics.filter(t => t.id === n.topic)[0] || null;
 const colorOf = n => { const t = topicOf(n); return (t && PALM[t.color]) || PALM.krem; };
+
+/* ---------- olvasó nézet: előbb elolvasható, a szerkesztés külön gombbal ---------- */
+function peek(title, body, onEdit){
+  openPanel(title, el('div', {class:'peek'}, body,
+    el('div', {class:'peekbar'}, el('button', {type:'button', class:'btn primary', text:'Szerkesztés', onclick:() => { closeSheet(); onEdit(); }}))));
+}
+function noteBox(value, placeholder, onSave, emptyOpen){
+  const w = el('div', {class:'nbox'});
+  let val = value || '';
+  const paint = editing => {
+    w.innerHTML = '';
+    if (val && !editing){
+      w.append(el('div', {class:'ntxt', text:val}), el('div', {class:'nrow'}, el('button', {type:'button', class:'minibtn', text:'Szerkesztés', onclick:() => paint(true)})));
+      return;
+    }
+    const ta = el('textarea', {class:'hnote', rows:3, placeholder:placeholder}, val);
+    const commit = () => { const v = ta.value.trim(); if (onSave(v) !== false) val = v; return v; };
+    ta.addEventListener('change', commit);
+    w.append(ta);
+    if (val) w.append(el('div', {class:'nrow'}, el('button', {type:'button', class:'minibtn', text:'Kész', onclick:() => { commit(); paint(false); }})));
+  };
+  paint(false);
+  return w;
+}
+function peekMemo(id){
+  const n = S.memo.items.filter(x => x.id === id)[0]; if (!n) return;
+  const c = colorOf(n), t = topicOf(n);
+  peek(n.title || 'Jegyzet', el('div', {class:'pcard', style:'background:' + c.bg + ';color:' + c.ink},
+    el('div', {class:'ptext', text:n.text}),
+    el('small', {text:(t ? t.name + ' · ' : '') + shortDate(ymd(new Date(n.created)))})), () => sheetMemo(id));
+}
 function sheetMemo(id){
   const old = id ? S.memo.items.filter(n => n.id === id)[0] : null;
   const M = S.memo;
@@ -1923,7 +2015,7 @@ function viewJegyzetek(){
   const grid = el('div', {class:'memos'});
   shown.forEach(n => {
     const c = colorOf(n), t = topicOf(n);
-    grid.append(el('button', {class:'memo', style:'background:' + c.bg + ';color:' + c.ink, onclick:() => sheetMemo(n.id)},
+    grid.append(el('button', {class:'memo', style:'background:' + c.bg + ';color:' + c.ink, onclick:() => peekMemo(n.id)},
       n.title ? el('b', {text:n.title}) : null,
       el('p', {text:n.text}),
       el('small', {text:(t ? t.name + ' · ' : '') + shortDate(ymd(new Date(n.created)))})));
@@ -3197,10 +3289,8 @@ function healDayCard(n, cur){
     el('p', {text:e[2]}),
     el('button', {class:'hread', 'aria-pressed':String(!!H.d[n]), onclick:() => healToggle('d', n)},
       el('span', {class:'hbox'}, icon('check')), el('span', {text:H.d[n] ? 'Megcsináltam' : 'Jelöld, ha megvan'}))));
-  const ta = el('textarea', {class:'hnote', rows:3, placeholder:'Ide írhatsz: pontszám, gondolat, a feladat eredménye'}, H.n[n] || '');
-  ta.addEventListener('change', () => {
-    if (!canWrite()){ toast('Egy pillanat, még töltődik'); return; }
-    const v = ta.value.trim();
+  const ta = noteBox(H.n[n] || '', 'Ide írhatsz: pontszám, gondolat, a feladat eredménye', v => {
+    if (!canWrite()){ toast('Egy pillanat, még töltődik'); return false; }
     if (v) S.heal.n[n] = v; else delete S.heal.n[n];
     save();
   });
@@ -3438,9 +3528,7 @@ function viewHangulat(){
   const ctx = moodCtx(ds, m, all);
   if (ctx.length) card.append(el('div', {class:'mctx'}, ctx.map(x => el('span', {class:'mchip', text:x}))));
   MOOD_KEYS.forEach(def => card.append(moodRow(def, ds, E)));
-  const ta = el('textarea', {class:'hnote', rows:3, placeholder:'Egy szó, egy mondat, ahogy épp érzed magad'}, E.t || '');
-  ta.addEventListener('change', () => moodText(ds, ta.value.trim()));
-  card.append(ta);
+  card.append(noteBox(E.t || '', 'Egy szó, egy mondat, ahogy épp érzed magad', v => { if (!canWrite()){ toast('Egy pillanat, még töltődik'); return false; } moodText(ds, v); }));
   w.append(card);
   w.append(moodSpark());
   w.append(moodInsights(m, all));
@@ -3480,13 +3568,51 @@ function jarArt(notes){
   jar.append(body);
   return jar;
 }
+/* ---------- előreugró cetli: üveg, égbolt, emlékek ---------- */
+function popNote(o){
+  const prev = document.querySelector('.pnov'); if (prev) prev.remove();
+  const ov = el('div', {class:'pnov', role:'dialog', 'aria-modal':'true', 'aria-label':o.title || o.kicker || 'Cetli'});
+  const close = after => {
+    if (ov.classList.contains('out')) return;
+    ov.classList.add('out');
+    setTimeout(() => { ov.remove(); if (typeof after === 'function') after(); }, 250);
+  };
+  const note = el('div', {class:'pnote ' + (o.cls || ''), style:(o.style || '') + (o.hue != null ? ';--h:' + o.hue : '') + ';--r:' + (o.rot != null ? o.rot : -1.2) + 'deg'});
+  for (let i = 0; i < 7; i++){
+    const sd = hash((o.title || o.text || 'x') + i);
+    note.append(el('i', {class:'pnsp', style:'left:' + (4 + sd % 92) + '%;top:' + (2 + (sd >>> 6) % 94) + '%;animation-delay:' + ((sd % 25) / 10) + 's'}));
+  }
+  if (o.art) note.append(o.art);
+  if (o.kicker) note.append(el('div', {class:'pnkick', text:o.kicker}));
+  if (o.title) note.append(el('h2', {class:'pntitle', text:o.title}));
+  if (o.text) note.append(el('div', {class:'pntext', text:o.text}));
+  if (o.small) note.append(el('small', {class:'pnsmall', text:o.small}));
+  (o.extra || []).forEach(x => note.append(x));
+  const acts = el('div', {class:'pnacts'});
+  (o.actions || [{text:'Bezár'}]).forEach(a => acts.append(el('button', {type:'button', class:'pnb' + (a.primary ? ' pri' : ''), text:a.text, onclick:() => { if (a.fn) a.fn(close); else close(); }})));
+  note.append(acts);
+  ov.append(note);
+  ov.addEventListener('click', e => { if (e.target === ov) close(o.onClose); });
+  document.body.append(ov);
+  return close;
+}
+function jarOpen(n){
+  const p = PAL[hash(n.id) % PAL.length];
+  const d = new Date(n.created);
+  popNote({cls:'pn-jar', style:'background:' + p.bg + ';color:' + p.ink + ';--pnfg:' + p.ink + ';--pnbg:' + p.bg, rot:((hash(n.id) % 7) - 3) * .8,
+    kicker:'Egy jó dolog az üvegből', text:n.text, small:shortDate(d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())),
+    actions:[
+      {text:'Még egyet', fn:close => close(jarPick)},
+      {text:'Szerkesztés', fn:close => close(() => sheetJar(n.id))},
+      {text:'Visszateszem', primary:true, fn:close => close(() => { jarCur = null; })}]});
+}
 function jarPick(){
   const notes = S.jar.notes;
   if (!notes.length){ sheetJar(null); return; }
   let n = notes[0];
   for (let i = 0; i < 20; i++){ n = notes[Math.floor(Math.random() * notes.length)]; if (notes.length < 2 || n.id !== jarCur) break; }
   jarShake = true; render();
-  setTimeout(() => { jarCur = n.id; jarShake = false; render(); }, 650);
+  setTimeout(() => { jarCur = n.id; jarShake = false; render(); jarOpen(n); }, 650);
 }
 function sheetJar(id){
   const old = id ? S.jar.notes.filter(n => n.id === id)[0] : null;
@@ -3506,20 +3632,10 @@ function viewJar(){
   const notes = S.jar.notes;
   w.append(el('button', {class:'jarbtn', 'aria-label':'Húzz egy cetlit az üvegből', onclick:jarPick}, jarArt(notes)));
   w.append(el('p', {class:'hsub jc', text:notes.length ? notes.length + ' cetli gyűlt az üvegben. Nyomj az üvegre, és kihúzol egyet.' : 'Az üveg még üres. Írd meg az első jó dolgot, és ez az üveg lassan megtelik.'}));
-  const cur = jarCur ? notes.filter(n => n.id === jarCur)[0] : null;
-  if (cur){
-    w.append(el('div', {class:'paper'},
-      el('p', {text:cur.text}),
-      el('small', {text:shortDate(new Date(cur.created).getFullYear() + '-' + pad(new Date(cur.created).getMonth() + 1) + '-' + pad(new Date(cur.created).getDate()))}),
-      el('div', {class:'hbtns jc'},
-        el('button', {class:'minibtn', onclick:jarPick, text:'Még egyet'}),
-        el('button', {class:'minibtn', onclick:() => sheetJar(cur.id), text:'Szerkesztés'}),
-        el('button', {class:'minibtn', onclick:() => { jarCur = null; render(); }, text:'Visszateszem'}))));
-  }
   w.append(el('div', {class:'hbtns jc'}, el('button', {class:'btn primary', onclick:() => sheetJar(null), text:'Új cetli'})));
   if (notes.length){
     const d = el('details', {class:'sosc'}, el('summary', {text:'Az összes cetli'}));
-    notes.slice().reverse().forEach(n => d.append(el('button', {class:'jrow', onclick:() => sheetJar(n.id)}, el('span', {text:n.text}))));
+    notes.slice().reverse().forEach(n => d.append(el('button', {class:'jrow', onclick:() => jarOpen(n)}, el('span', {text:n.text}))));
     w.append(d);
   }
   return w;
@@ -3565,14 +3681,15 @@ function wishToggle(it){
   save(); render(); return true;
 }
 function openWish(it){
-  const body = el('div', {class:'wpanel'});
-  body.append(el('span', {class:'mchip', text:it.kind === 'star' ? 'Kívánság · csillag' : 'Cél · bolygó'}));
-  if (it.note) body.append(el('p', {class:'hp', text:it.note}));
-  const tg = el('button', {class:'hread', 'aria-pressed':String(!!it.done), onclick:() => { if (wishToggle(it)){ tg.setAttribute('aria-pressed', String(!!it.done)); tg.lastChild.textContent = it.done ? 'Megvalósult' : 'Jelöld, ha megvalósult'; } }},
-    el('span', {class:'hbox'}, icon('check')), el('span', {text:it.done ? 'Megvalósult' : 'Jelöld, ha megvalósult'}));
-  body.append(tg);
-  body.append(el('div', {class:'hbtns'}, el('button', {class:'btn', text:'Szerkesztés', onclick:() => { closeSheet(); sheetWish(it.id); }})));
-  openPanel(it.title, body);
+  const star = it.kind === 'star', sd = hash(it.id);
+  const art = el('div', {class:'pnart'});
+  art.innerHTML = star ? '<svg viewBox="0 0 24 24" class="pnstar" aria-hidden="true"><path d="' + STAR_D + '"/></svg>'
+                       : '<i class="pnplanet"></i>' + (sd % 3 === 0 ? '<i class="pnring"></i>' : '');
+  const lab = () => it.done ? 'Megvalósult' : 'Jelöld, ha megvalósult';
+  const tg = el('button', {type:'button', class:'hread pnread', 'aria-pressed':String(!!it.done), onclick:() => { if (wishToggle(it)){ tg.setAttribute('aria-pressed', String(!!it.done)); tg.lastChild.textContent = lab(); } }},
+    el('span', {class:'hbox'}, icon('check')), el('span', {text:lab()}));
+  popNote({cls:star ? 'pn-star' : 'pn-planet', hue:it.hue || 330, art:art, kicker:star ? 'Kívánság · csillag' : 'Cél · bolygó', title:it.title, text:it.note, extra:[tg],
+    actions:[{text:'Szerkesztés', fn:close => close(() => sheetWish(it.id))}, {text:'Bezár', primary:true}]});
 }
 const STAR_D = 'M12 2l2.9 6.6 7.1.7-5.3 4.8 1.5 7-6.2-3.6L5.8 21l1.5-7L2 9.3l7.1-.7z';
 function skyItem(it){
@@ -3659,11 +3776,10 @@ function sheetMem(id){
   });
 }
 function openMem(it){
-  const body = el('div', {class:'wpanel'});
-  if (it.date) body.append(el('span', {class:'mchip', text:longDate(it.date)}));
-  body.append(el('p', {class:'hp mtext', text:it.text}));
-  body.append(el('div', {class:'hbtns'}, el('button', {class:'btn', text:'Szerkesztés', onclick:() => { closeSheet(); sheetMem(it.id); }})));
-  openPanel(it.title, body);
+  const art = el('div', {class:'pnglobe'});
+  art.innerHTML = globeSvg(it, 'p');
+  popNote({cls:'pn-globe', art:art, kicker:it.date ? longDate(it.date) : 'Emlék', title:it.title, text:it.text,
+    actions:[{text:'Szerkesztés', fn:close => close(() => sheetMem(it.id))}, {text:'Bezár', primary:true}]});
 }
 function viewMem(){
   const w = el('div'), its = S.mem.items.slice().sort((a, b) => (a.created || 0) - (b.created || 0));
@@ -3676,7 +3792,7 @@ function viewMem(){
       const b = el('button', {class:'globe', 'aria-label':'Emlék: ' + it.title});
       b.innerHTML = globeSvg(it, r * 3 + i);
       caps.append(el('span', {class:'gcap', text:it.title}));
-      b.addEventListener('click', () => { b.classList.add('shake'); setTimeout(() => { b.classList.remove('shake'); openMem(it); }, 800); });
+      b.addEventListener('click', () => { b.classList.add('shake'); setTimeout(() => { b.classList.remove('shake'); openMem(it); }, 650); });
       line.append(b);
     });
     row.append(line, el('div', {class:'gplank'}), caps);
@@ -3862,6 +3978,10 @@ function sheetWrite(id){
     },
     onDelete: old ? () => { S.writing.items = S.writing.items.filter(i => i.id !== old.id); if (irasOpen === old.id) irasOpen = null; save(); render(true); } : null
   });
+}
+function peekIdea(id){
+  const i = S.writing.ideas.filter(x => x.id === id)[0]; if (!i) return;
+  peek('Ötlet', el('div', {class:'pcard'}, el('div', {class:'ptext', text:i.text}), i.created ? el('small', {text:shortDate(ymd(new Date(i.created)))}) : null), () => sheetIdea(id));
 }
 function sheetIdea(id){
   const old = id ? S.writing.ideas.filter(i => i.id === id)[0] : null;
@@ -4068,7 +4188,7 @@ function viewIras(){
     });
     w.append(el('div', {class:'stack'}, cards.length ? cards : el('div', {class:'empty', text:'Még nincs mű. Nyomj a + gombra, és vedd fel az elsőt.'})));
   } else {
-    const rows = W.ideas.slice().reverse().map(i => el('button', {class:'jrow', onclick:() => sheetIdea(i.id)}, el('span', {text:i.text})));
+    const rows = W.ideas.slice().reverse().map(i => el('button', {class:'jrow', onclick:() => peekIdea(i.id)}, el('span', {text:i.text})));
     w.append(listOf(rows, 'Még nincs ötlet. Ide jöhet minden, ami hirtelen eszedbe jut.'));
   }
   return w;
@@ -4772,6 +4892,22 @@ function sheetBoard(id){
     onDelete: old ? () => { S.mb.boards = S.mb.boards.filter(b => b.id !== old.id); if (mbOpen === old.id) mbOpen = null; save(); render(true); } : null
   });
 }
+const BGCOLS = ['', '#1b1020', '#2d1a2a', '#4a1f3a', '#7a1a38', '#1f3550', '#1f4a3c', '#3a3a4a', '#f4ecda', '#f3d6df', '#e8cf8a', '#cfc3f0', '#c9e4d4', '#bfdcf0'];
+function bgPicker(title, cur, onPick){
+  const grid = el('div', {class:'bgpal'});
+  BGCOLS.forEach(c => grid.append(el('button', {type:'button', class:'bgsw' + (c === (cur || '') ? ' on' : '') + (c ? '' : ' none'), style:c ? 'background:' + c : '', 'aria-label':c || 'Alapszín', text:c ? '' : 'Alap',
+    onclick:() => { if (!canWrite()){ toast('Egy pillanat, még töltődik'); return; } onPick(c); save(); closeSheet(); render(); }})));
+  let own = cur || '#b9a6ea';
+  const pick = el('input', {type:'color', value:/^#[0-9a-f]{6}$/i.test(own) ? own : '#b9a6ea', oninput:ev => { own = ev.target.value; }});
+  openPanel(title, el('div', null, grid, el('div', {class:'mbown'}, el('span', {text:'Saját szín'}), pick,
+    el('button', {type:'button', class:'btn primary', text:'Beállítom', onclick:() => { if (!canWrite()){ toast('Egy pillanat, még töltődik'); return; } onPick(own); save(); closeSheet(); render(); }}))));
+}
+function mbShuffle(b){
+  if (!canWrite()){ toast('Egy pillanat, még töltődik'); return; }
+  for (let i = b.items.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = b.items[i]; b.items[i] = b.items[j]; b.items[j] = t; }
+  b.seed = Math.floor(Math.random() * 1e6) + 1;
+  save(); render();
+}
 function mbTile(it, big){
   const h = hash(it.id);
   if (it.type === 'img') return el('img', {class:'mbimg', src:it.v, alt:''});
@@ -4833,13 +4969,17 @@ function viewMoodboard(){
   w.append(el('div', {class:'bkbar'},
     el('button', {class:'minibtn', text:'‹ Táblák', onclick:() => { mbOpen = null; render(true); }}),
     el('button', {class:'minibtn', onclick:() => sheetBoard(b.id)}, icon('quill'), ' Tábla adatai')));
+  w.append(el('div', {class:'ktools'},
+    el('button', {class:'kbtn', type:'button', text:'Háttérszín', onclick:() => bgPicker('Tábla háttere', b.bg, c => { b.bg = c; })}),
+    b.items.length > 1 ? el('button', {class:'kbtn', type:'button', text:'Keverés', onclick:() => mbShuffle(b)}) : null));
   w.append(head(b.title, b.note || (b.items.length + ' elem')));
   const col = el('div', {class:'mbcol'});
-  b.items.forEach(it => {
-    const h = hash(it.id);
-    col.append(el('button', {class:'mbitem ' + it.type, style:'transform:rotate(' + ((h % 5) - 2) * .8 + 'deg)', onclick:() => openMbItem(it.id)}, mbTile(it, false)));
+  b.items.forEach((it, idx) => {
+    const h = hash(it.id + ':' + (b.seed || 0));
+    const rot = ((h % 9) - 4) * .9, dx = (((h >>> 3) % 17) - 8), dy = (((h >>> 7) % 13) - 6), up = 6 + ((h >>> 11) % 12);
+    col.append(el('button', {class:'mbitem ' + it.type, style:'transform:translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg);margin-bottom:-' + up + 'px;z-index:' + (1 + (h >>> 5) % 6), onclick:() => openMbItem(it.id)}, mbTile(it, false)));
   });
-  w.append(b.items.length ? col : el('div', {class:'list'}, el('div', {class:'empty', text:'A tábla még üres. A + gombbal tegyél rá képet, színt vagy szót.'})));
+  w.append(b.items.length ? el('div', {class:'mbwrap', style:b.bg ? 'background:' + b.bg : ''}, col) : el('div', {class:'list'}, el('div', {class:'empty', text:'A tábla még üres. A + gombbal tegyél rá képet, színt vagy szót.'})));
   return w;
 }
 
@@ -4849,6 +4989,12 @@ function viewTablaTab(){
   return inner;
 }
 /* ---------- levél, amit sosem küldesz el ---------- */
+function peekLetter(id){
+  const L = S.letters.items.filter(x => x.id === id)[0]; if (!L) return;
+  peek(L.to ? 'Levél: ' + L.to : 'Levél', el('div', {class:'pcard'},
+    el('div', {class:'ptext', text:L.text}),
+    el('small', {text:'Elteszem · ' + shortDate(ymd(new Date(L.created)))})), () => sheetLetter(id));
+}
 function sheetLetter(id){
   const old = id ? S.letters.items.filter(x => x.id === id)[0] : null;
   const d = {to:old ? old.to : '', text:old ? old.text : ''};
@@ -4955,7 +5101,7 @@ function viewLetters(w){
   w.append(el('p', {class:'hsub', text:'Írj meg mindent, amit nem mondhatsz el neki. Senki nem látja, és nem megy el sehová. Ha készen állsz, elégetheted, a hamva pedig megmarad: bármikor visszaolvashatod.'}));
   w.append(el('div', {class:'mini mc'}, el('button', {class:'btn primary lwide', onclick:() => sheetLetter(null), text:'Új levél írása'})));
   const rows = S.letters.items.slice().sort((a, b) => (b.created || 0) - (a.created || 0)).map(L =>
-    el('button', {class:'row lrowi' + (L.burned ? ' burnt' : ''), onclick:() => L.burned ? openBurnt(L.id) : sheetLetter(L.id)},
+    el('button', {class:'row lrowi' + (L.burned ? ' burnt' : ''), onclick:() => L.burned ? openBurnt(L.id) : peekLetter(L.id)},
       el('span', {class:'lpap', text:L.burned ? '🜂' : '✉'}),
       el('span', {class:'row-main'}, el('span', {class:'row-title', text:L.to ? 'Levél: ' + L.to : 'Névtelen levél'}), el('span', {class:'row-sub', text:(L.burned ? 'Elégetve · ' : 'Elteszem · ') + shortDate(ymd(new Date(L.burned ? (L.burnedAt || L.created) : L.created)))}))));
   w.append(listOf(rows, 'Még nincs levél. Az elsőt akkor írd meg, amikor úgy érzed, kimondanád.'));
@@ -5351,6 +5497,9 @@ function openSheet(cfg){
   }
 }
 
+function peekRecord(title, lines, note, edit){
+  peek(title, el('div', {class:'pcard'}, lines.filter(Boolean).map(x => el('p', {class:'pline', text:x})), note ? el('div', {class:'ptext', text:note}) : null), edit);
+}
 function sheetEvent(id, date){
   const old = id ? S.events.find(e => e.id === id) : null;
   openSheet({
